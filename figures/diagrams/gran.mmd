@@ -1,0 +1,12 @@
+flowchart TB
+  subgraph A["Across images: one team for the whole run"]
+    direction LR
+    A1["thread 0<br/>images 0 … N/p−1"] ~~~ A2["thread 1<br/>next N/p images"] ~~~ A3["…"] ~~~ A4["thread p−1<br/>last N/p images"]
+  end
+  subgraph R["Within an image: all threads share each image"]
+    direction LR
+    R0["image n"] --> R1["team starts<br/>pthreads: create p threads<br/>OpenMP: wake pooled team<br/>pool variant: barrier"] --> R2["thread t filters rows<br/>⌊tH/p⌋ … ⌊(t+1)H/p⌋−1<br/>(Mutex: grabs 10-row chunks)"] --> R3["join / barrier"] --> R4["image n+1"]
+  end
+  S["Synchronization style<br/>Simple: private partial sums, no lock<br/>Mutex: lock per unit (counter + total)<br/>Final-lock: one lock per thread at the end"]
+  A ~~~ R
+  R ~~~ S

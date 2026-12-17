@@ -1,0 +1,13 @@
+# the 6.25 GB image file is rebuilt from Kaggle (see dataset/), never committed
+data/
+*.bin
+*.bin.gz
+# compiled programs
+src/*/seq
+src/*/pth
+src/*/omp
+src/*/overhead
+src/*/lockbench
+__pycache__/
+results/revision/tlog/
+results/revision/crc/

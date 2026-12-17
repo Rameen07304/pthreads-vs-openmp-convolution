@@ -1,0 +1,10 @@
+flowchart LR
+  A["Kaggle dataset<br/>67,562 PNG images<br/>(MIT licence)"] --> B["Kaggle notebook<br/>even sampling, grayscale,<br/>centre crop to 500×500"]
+  B --> C["images.bin<br/>16-byte header +<br/>25,000 × 250,000 B"]
+  C --> D["load into RAM<br/>(not timed)"]
+  D --> E["seq · pth · omp<br/>same filter_rows()<br/>same clocks"]
+  E --> F["runner<br/>randomized blocks, 5 repeats,<br/>speed probe before each run"]
+  F --> G["runs.csv<br/>wall, CPU, checksum,<br/>threads seen"]
+  E -.-> H["checks<br/>CRC32 per image,<br/>NumPy re-implementation"]
+  I["micro-benchmarks<br/>empty teams, locks"] --> G
+  G --> J["analysis.py<br/>medians, bootstrap CIs,<br/>time model, figures"]

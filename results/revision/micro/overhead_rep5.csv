@@ -1,0 +1,9 @@
+framework,threads,reps,per_team_us,first_call_us
+pthread,1,2000,116.706,281.503
+openmp,1,2000,1.398,7.700
+pthread,2,2000,179.880,227.602
+openmp,2,2000,2.677,108.201
+pthread,4,2000,333.361,394.603
+openmp,4,2000,2.981,196.302
+pthread,8,2000,760.725,2568.120
+openmp,8,2000,338.073,684.606

@@ -1,0 +1,17 @@
+kind,threads,ops_per_thread,ns_per_op
+pthread_mutex_contended,1,1000000,22.790
+pthread_mutex_uncontended,1,1000000,22.441
+omp_critical_contended,1,1000000,17.223
+omp_atomic_contended,1,1000000,6.190
+pthread_mutex_contended,2,1000000,63.217
+pthread_mutex_uncontended,2,1000000,11.155
+omp_critical_contended,2,1000000,57.703
+omp_atomic_contended,2,1000000,35.437
+pthread_mutex_contended,4,1000000,121.817
+pthread_mutex_uncontended,4,1000000,8.062
+omp_critical_contended,4,1000000,133.449
+omp_atomic_contended,4,1000000,34.018
+pthread_mutex_contended,8,1000000,121.837
+pthread_mutex_uncontended,8,1000000,8.690
+omp_critical_contended,8,1000000,128.823
+omp_atomic_contended,8,1000000,33.980
